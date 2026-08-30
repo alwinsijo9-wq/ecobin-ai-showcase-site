@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Process - EcoBin AI</title>
+  <meta name="description" content="A simplified, visual explanation of the EcoBin AI sorting process, hardware mechanisms, and rewards." />
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700;800&family=Syne:wght@700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              emerald: '#10b981',
+              cyan: '#06b6d4',
+              amber: '#f59e0b',
+              purple: '#a855f7',
+              dark: '#030712',
+              card: '#0f172a',
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Outfit"', '"Space Grotesk"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <!-- Global Custom Styles -->
+  <link rel="stylesheet" href="/css/sleek-glass.css" />
+</head>
+
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans selection:bg-emerald-500 selection:text-black antialiased overflow-x-hidden">
+  
+  <!-- Ambient Atmospheric Glows -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="absolute -top-40 left-1/4 w-[600px] h-[600px] bg-emerald-500/10 rounded-full blur-[140px]"></div>
+    <div class="absolute top-1/3 -right-40 w-[650px] h-[650px] bg-cyan-500/10 rounded-full blur-[160px]"></div>
+    <div class="absolute -bottom-40 left-1/3 w-[700px] h-[700px] bg-emerald-600/10 rounded-full blur-[150px]"></div>
+  </div>
+
+  <div class="relative z-10 flex flex-col min-h-screen">
+    
+    <!-- Luxury Floating Dynamic Island Navbar -->
+    <header class="w-full sticky top-4 z-50 px-4 md:px-8">
+      <div class="max-w-6xl mx-auto dynamic-island-nav px-5 py-2.5 flex items-center justify-between">
+        
+        <!-- Brand Identity -->
+        <a href="index.html" class="flex items-center gap-3 group text-decoration-none">
+          <div class="w-9 h-9 rounded-2xl bg-gradient-to-tr from-emerald-400 to-cyan-400 p-[1.5px] flex items-center justify-center shadow-lg shadow-emerald-500/25">
+            <div class="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center text-emerald-400 font-bold font-mono text-sm">
+              EB
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="font-display font-bold text-lg tracking-tight text-white">EcoBin</span>
+            <span class="text-xs font-mono font-bold text-emerald-400 px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30">AI</span>
+          </div>
+        </a>
+
+        <!-- Segmented Navigation -->
+        <nav class="hidden md:flex items-center gap-1">
+          <a href="index.html" class="nav-link-item">Overview & 3D Lab</a>
+          <a href="process.html" class="nav-link-item active">Process</a>
+          <a href="team.html" class="nav-link-item">Student Team</a>
+        </nav>
+
+        <!-- Right Quick Controls Dock -->
+        <div class="flex items-center gap-3">
+          <!-- Theme Toggle -->
+          <button id="theme-toggle-btn" class="glass-pill w-8 h-8 flex items-center justify-center text-sm cursor-pointer" aria-label="Toggle Theme">
+            ☀️
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- Main Content Flow -->
+    <main class="max-w-6xl mx-auto px-4 md:px-8 py-6 w-full flex-1 space-y-16">
+
+      <!-- ================= HERO HEADER ================= -->
+      <section class="space-y-4 pt-4 text-center max-w-3xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 font-mono text-xs">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          HOW DOES IT WORK? • AUTOMATED SEGREGATION
+        </div>
+        <h1 class="font-display font-bold text-3xl sm:text-5xl text-white tracking-tight leading-tight">
+          How EcoBin AI Works, <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">Simplified.</span>
+        </h1>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+          No confusing multi-bin rules, no guesswork, and zero contamination. Here is how our automated smart bin scans and segregates waste in 3 simple steps.
+        </p>
+      </section>
+
+      <!-- ================= 3-STEP SIMPLIFIED OPERATIONAL FLOW ================= -->
+      <section class="space-y-6">
+        
+        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+          <h2 class="font-display font-bold text-2xl text-white">The 3-Step Process</h2>
+          <span class="text-xs font-mono text-emerald-400">Average Cycle Time: &lt; 3.2 Seconds</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          <!-- Step 1 -->
+          <div class="glass-panel p-8 rounded-3xl border border-emerald-500/30 space-y-5 relative overflow-hidden group hover:border-emerald-500/60 transition-all">
+            <div class="flex items-center justify-between">
+              <div class="w-14 h-14 rounded-2xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-3xl shadow-inner">
+                📥
+              </div>
+              <span class="font-mono text-xs text-emerald-400 font-bold px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20">
+                STEP 01
+              </span>
+            </div>
+
+            <div class="space-y-2">
+              <h3 class="font-display font-bold text-2xl text-white">1. Drop Your Item</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Place any bottle, can, paper, or wrapper into the single intake opening. Built-in infrared optical sensors instantly awaken the inspection pipeline.
+              </p>
+            </div>
+
+            <div class="p-3 rounded-xl bg-black/40 border border-white/5 space-y-1 text-xs font-mono text-slate-400">
+              <div class="text-emerald-400 font-bold">✓ What you do:</div>
+              <div>Single drop point. No manual bin sorting.</div>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="glass-panel p-8 rounded-3xl border border-cyan-500/30 space-y-5 relative overflow-hidden group hover:border-cyan-500/60 transition-all">
+            <div class="flex items-center justify-between">
+              <div class="w-14 h-14 rounded-2xl bg-cyan-500/20 border border-cyan-500/30 flex items-center justify-center text-3xl shadow-inner">
+                👁️
+              </div>
+              <span class="font-mono text-xs text-cyan-400 font-bold px-2.5 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/20">
+                STEP 02
+              </span>
+            </div>
+
+            <div class="space-y-2">
+              <h3 class="font-display font-bold text-2xl text-white">2. AI Scans Material</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Uniform LED illumination lights the specimen while an optical camera feeds the YOLOv8 model. The onboard NPU identifies the material in &lt;40ms.
+              </p>
+            </div>
+
+            <div class="p-3 rounded-xl bg-black/40 border border-white/5 space-y-1 text-xs font-mono text-slate-400">
+              <div class="text-cyan-400 font-bold">✓ What the AI does:</div>
+              <div>Distinguishes Plastic, Paper, Metal, and Other.</div>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="glass-panel p-8 rounded-3xl border border-purple-500/30 space-y-5 relative overflow-hidden group hover:border-purple-500/60 transition-all">
+            <div class="flex items-center justify-between">
+              <div class="w-14 h-14 rounded-2xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center text-3xl shadow-inner">
+                🔄
+              </div>
+              <span class="font-mono text-xs text-purple-400 font-bold px-2.5 py-1 rounded-lg bg-purple-500/10 border border-purple-500/20">
+                STEP 03
+              </span>
+            </div>
+
+            <div class="space-y-2">
+              <h3 class="font-display font-bold text-2xl text-white">3. Auto Sort & Divert</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                A 28BYJ-48 stepper indexes the 4-quadrant carousel to the exact angle before the servo trapdoor releases, ensuring zero cross-contamination.
+              </p>
+            </div>
+
+            <div class="p-3 rounded-xl bg-black/40 border border-white/5 space-y-1 text-xs font-mono text-slate-400">
+              <div class="text-purple-400 font-bold">✓ Purity result:</div>
+              <div>100% material stream segregation.</div>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ================= 4-CHUTE SEGREGATION GUIDE ================= -->
+      <section class="space-y-6">
+        
+        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+          <div>
+            <h2 class="font-display font-bold text-2xl text-white">4 Internal Sorting Chutes</h2>
+            <p class="text-xs text-slate-400">Exact angles and item categories inside the rotating carousel</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          
+          <!-- Chute 1: Plastic -->
+          <div class="glass-panel p-5 rounded-2xl border border-emerald-500/30 space-y-3 relative">
+            <div class="flex items-center justify-between">
+              <span class="text-3xl">🥤</span>
+              <span class="font-mono text-[11px] font-bold text-emerald-400 bg-emerald-500/15 px-2 py-0.5 rounded-md border border-emerald-500/30">0° (Chute 1)</span>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-lg text-white">Plastic</h3>
+              <div class="text-xs text-emerald-300 font-mono font-bold">PET & HDPE Polymers</div>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              PET water bottles, HDPE milk jugs, soda containers, and clean recyclable plastic containers.
+            </p>
+          </div>
+
+          <!-- Chute 2: Paper -->
+          <div class="glass-panel p-5 rounded-2xl border border-cyan-500/30 space-y-3 relative">
+            <div class="flex items-center justify-between">
+              <span class="text-3xl">📄</span>
+              <span class="font-mono text-[11px] font-bold text-cyan-400 bg-cyan-500/15 px-2 py-0.5 rounded-md border border-cyan-500/30">90° (Chute 2)</span>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-lg text-white">Paper</h3>
+              <div class="text-xs text-cyan-300 font-mono font-bold">Cardboard & Fibers</div>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Cardboard coffee sleeves, clean notebooks, paper handouts, and unlaminated paper packaging.
+            </p>
+          </div>
+
+          <!-- Chute 3: Metal -->
+          <div class="glass-panel p-5 rounded-2xl border border-amber-500/30 space-y-3 relative">
+            <div class="flex items-center justify-between">
+              <span class="text-3xl">🥫</span>
+              <span class="font-mono text-[11px] font-bold text-amber-400 bg-amber-500/15 px-2 py-0.5 rounded-md border border-amber-500/30">180° (Chute 3)</span>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-lg text-white">Metal</h3>
+              <div class="text-xs text-amber-300 font-mono font-bold">Aluminum & Tin</div>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Aluminum soft drink cans, tin beverage containers, and clean recyclable scrap metals.
+            </p>
+          </div>
+
+          <!-- Chute 4: Other -->
+          <div class="glass-panel p-5 rounded-2xl border border-purple-500/30 space-y-3 relative">
+            <div class="flex items-center justify-between">
+              <span class="text-3xl">📦</span>
+              <span class="font-mono text-[11px] font-bold text-purple-400 bg-purple-500/15 px-2 py-0.5 rounded-md border border-purple-500/30">270° (Chute 4)</span>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-lg text-white">Other</h3>
+              <div class="text-xs text-purple-300 font-mono font-bold">Non-Recyclable Rejects</div>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Multi-layer food foils, chip bags, composite plastic wraps, and non-recyclable items.
+            </p>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ================= SIMPLIFIED HARDWARE DIAGRAM ================= -->
+      <section class="p-6 sm:p-8 rounded-3xl bg-slate-900/80 border border-white/10 space-y-6">
+        
+        <div class="border-b border-white/10 pb-4">
+          <div class="text-xs font-mono text-emerald-400 font-bold uppercase tracking-wider">
+            INSIDE THE HARDWARE
+          </div>
+          <h2 class="font-display font-bold text-2xl text-white mt-1">
+            What Happens Under the Hood?
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          
+          <div class="p-5 rounded-2xl bg-black/40 border border-white/5 space-y-3">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl">⚡</span>
+              <div>
+                <h4 class="font-display font-bold text-white text-base">Edge AI NPU (No Cloud Lag)</h4>
+                <p class="text-xs text-slate-400">All image recognition happens right inside the bin processor, taking under 40ms with 100% operational privacy.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-black/40 border border-white/5 space-y-3">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl">⚙️</span>
+              <div>
+                <h4 class="font-display font-bold text-white text-base">Silent Stepper Drum</h4>
+                <p class="text-xs text-slate-400">A precision motor indexes the internal 4-section carousel so the correct bin is aligned under the drop door.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-black/40 border border-white/5 space-y-3">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl">🪂</span>
+              <div>
+                <h4 class="font-display font-bold text-white text-base">Jam-Free Gravity Trapdoor</h4>
+                <p class="text-xs text-slate-400">A fast solenoid pulls the floor open, letting the item fall directly down by gravity without getting stuck.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-black/40 border border-white/5 space-y-3">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl">🎯</span>
+              <div>
+                <h4 class="font-display font-bold text-white text-base">Contamination-Free Segregation</h4>
+                <p class="text-xs text-slate-400">Dedicated quad-chute partitioning guarantees clean material stream purity for downstream recycling.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ================= SIMPLIFIED Q&A HIGHLIGHT ================= -->
+      <section class="glass-panel p-6 sm:p-10 rounded-3xl border border-emerald-500/30 bg-gradient-to-r from-emerald-950/40 via-slate-900 to-cyan-950/40 space-y-6">
+        
+        <div class="max-w-2xl space-y-2">
+          <div class="text-xs font-mono text-emerald-400 font-bold uppercase">WHY IT MATTERS</div>
+          <h3 class="font-display font-bold text-2xl sm:text-3xl text-white">
+            Eliminating Campus Recycling Confusion
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Standard recycling bins fail because people accidentally throw contaminated food packaging into clean plastic or paper bins. EcoBin AI solves this at the point of disposal through instant visual verification.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a href="index.html" class="btn-primary">
+            <span>Explore 3D Digital Twin</span>
+            <span>→</span>
+          </a>
+          <a href="team.html" class="btn-secondary">
+            <span>Meet the Student Team</span>
+            <span>→</span>
+          </a>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Luxury Glass Footer -->
+    <footer class="w-full border-t border-white/10 px-4 md:px-8 py-8 mt-16 bg-slate-950/40">
+      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-400 font-mono">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>ECOBIN AI • DETECT • SORT • SUSTAIN • REPEAT</span>
+        </div>
+        <div class="flex items-center gap-6">
+          <a href="index.html" class="hover:text-emerald-400 transition-colors">OVERVIEW</a>
+          <a href="process.html" class="hover:text-emerald-400 text-emerald-400 transition-colors">PROCESS</a>
+          <a href="team.html" class="hover:text-emerald-400 transition-colors">STUDENT TEAM</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Interactive Scripts -->
+  <script src="js/interactive.js"></script>
+</body>
+</html>

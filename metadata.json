@@ -1,0 +1,8 @@
+{
+  "name": "Remix EcoBin AI Showcase",
+  "description": "An interactive 3D WebGL showcase featuring neo-brutalist design and real-time AI telemetry for edge-processed waste management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

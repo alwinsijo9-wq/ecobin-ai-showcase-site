@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="cyanBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <clipPath id="circleClipTK">
+      <circle cx="200" cy="200" r="170"/>
+    </clipPath>
+  </defs>
+  <circle cx="200" cy="200" r="172" fill="none" stroke="rgba(6, 182, 212, 0.4)" stroke-width="4"/>
+  <circle cx="200" cy="200" r="170" fill="url(#cyanBg)"/>
+  <g clip-path="url(#circleClipTK)">
+    <path d="M 120 380 C 130 310, 160 280, 200 280 C 240 280, 270 310, 280 380 Z" fill="#1e293b"/>
+    <path d="M 150 380 C 160 320, 180 300, 200 300 C 220 300, 240 320, 250 380 Z" fill="#0f172a"/>
+    <path d="M 175 220 L 175 285 C 185 290, 215 290, 225 285 L 225 220 Z" fill="#475569"/>
+    <ellipse cx="200" cy="180" rx="46" ry="60" fill="#64748b"/>
+    <path d="M 150 160 C 150 120, 175 95, 200 95 C 235 95, 250 125, 248 165 C 235 140, 220 125, 200 125 C 170 125, 155 145, 150 160 Z" fill="#0f172a"/>
+    <!-- Glasses -->
+    <rect x="168" y="165" width="28" height="20" rx="4" fill="none" stroke="#0f172a" stroke-width="3"/>
+    <rect x="204" y="165" width="28" height="20" rx="4" fill="none" stroke="#0f172a" stroke-width="3"/>
+    <line x1="196" y1="175" x2="204" y2="175" stroke="#0f172a" stroke-width="3"/>
+    <path d="M 185 210 Q 200 225 215 210" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="emeraldBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <clipPath id="circleClipAS">
+      <circle cx="200" cy="200" r="170"/>
+    </clipPath>
+  </defs>
+  <circle cx="200" cy="200" r="172" fill="none" stroke="rgba(16, 185, 129, 0.4)" stroke-width="4"/>
+  <circle cx="200" cy="200" r="170" fill="url(#emeraldBg)"/>
+  <g clip-path="url(#circleClipAS)">
+    <path d="M 120 380 C 130 310, 160 280, 200 280 C 240 280, 270 310, 280 380 Z" fill="#1e293b"/>
+    <path d="M 150 380 C 160 320, 180 300, 200 300 C 220 300, 240 320, 250 380 Z" fill="#0f172a"/>
+    <path d="M 175 220 L 175 285 C 185 290, 215 290, 225 285 L 225 220 Z" fill="#475569"/>
+    <ellipse cx="200" cy="180" rx="46" ry="60" fill="#64748b"/>
+    <path d="M 152 170 C 150 120, 175 92, 215 95 C 245 98, 255 125, 250 160 C 240 135, 225 118, 200 118 C 170 118, 155 145, 152 170 Z" fill="#0f172a"/>
+    <path d="M 175 175 Q 185 170 195 175" stroke="#0f172a" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M 205 175 Q 215 170 225 175" stroke="#0f172a" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M 180 205 Q 200 225 220 205" stroke="#ffffff" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

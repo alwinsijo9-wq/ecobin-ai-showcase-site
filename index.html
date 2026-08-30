@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoBin AI | Autonomous 4-Way Waste Segregator & Interactive 3D Digital Twin</title>
+  <meta name="description" content="EcoBin AI: Point-of-disposal 4-way waste segregation powered by edge YOLOv8 vision, precision stepper-servo kinematics, and an interactive multimodal robot presenter." />
+  <meta property="og:title" content="EcoBin AI | Autonomous Smart Waste Segregation" />
+  <meta property="og:description" content="Eradicating landfill contamination with 93.9% validation accuracy, dual-stage motor kinematics, and gamified circular economy rewards." />
+
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem('ecobin-theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch(e){}
+    })();
+  </script>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: ['selector', '[data-theme="dark"]'],
+      theme: {
+        extend: {
+          colors: {
+            darkVoid: '#040813',
+            glassDark: 'rgba(12, 19, 36, 0.6)',
+            emeraldGlow: '#10b981',
+            cyanGlow: '#06b6d4',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Outfit"', '"Space Grotesk"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700;800&family=Syne:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Ultra-Sleek Glassmorphic Styles -->
+  <link rel="stylesheet" href="/css/sleek-glass.css">
+
+  <!-- Three.js (r128), GLTF Loader & Confetti -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body class="relative min-h-screen">
+
+  <!-- Ambient Glowing Mesh Background -->
+  <div class="ambient-mesh" aria-hidden="true">
+    <div class="mesh-orb-1"></div>
+    <div class="mesh-orb-2"></div>
+    <div class="mesh-orb-3"></div>
+  </div>
+
+  <!-- Custom Cursor Elements -->
+  <div class="custom-cursor-dot" aria-hidden="true"></div>
+  <div class="custom-cursor-outline" aria-hidden="true"></div>
+
+  <!-- Main Content Layer -->
+  <div class="relative z-10 min-h-screen flex flex-col justify-between">
+
+    <!-- Luxury Floating Apple Dynamic Island Navbar -->
+    <header class="w-full sticky top-4 z-50 px-4 md:px-8">
+      <div class="max-w-6xl mx-auto dynamic-island-nav px-5 py-2.5 flex items-center justify-between">
+        
+        <!-- Brand Identity -->
+        <a href="index.html" class="flex items-center gap-3 group text-decoration-none">
+          <div class="w-9 h-9 rounded-2xl bg-gradient-to-tr from-emerald-400 to-cyan-400 p-[1.5px] flex items-center justify-center shadow-lg shadow-emerald-500/25">
+            <div class="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center text-emerald-400 font-bold font-mono text-sm">
+              EB
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="font-display font-bold text-lg tracking-tight text-white">EcoBin</span>
+            <span class="text-xs font-mono font-bold text-emerald-400 px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30">AI</span>
+          </div>
+        </a>
+
+        <!-- Segmented Navigation -->
+        <nav class="hidden md:flex items-center gap-1">
+          <a href="index.html" class="nav-link-item active">Overview & 3D Lab</a>
+          <a href="process.html" class="nav-link-item">Process</a>
+          <a href="team.html" class="nav-link-item">Student Team</a>
+        </nav>
+
+        <!-- Right Quick Controls Dock -->
+        <div class="flex items-center gap-3">
+          <!-- Theme Toggle -->
+          <button id="theme-toggle-btn" class="glass-pill w-8 h-8 flex items-center justify-center text-sm cursor-pointer" aria-label="Toggle Theme">
+            ☀️
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- Main Content Flow -->
+    <main class="max-w-6xl mx-auto px-4 md:px-8 py-6 w-full flex-1 space-y-16">
+
+      <!-- ================= HERO & 3D HARDWARE INSPECTOR ================= -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-2">
+        
+        <!-- Left: Editorial & Vision -->
+        <div class="lg:col-span-5 space-y-6">
+          
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 font-mono text-xs shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="tracking-wider uppercase font-semibold">Detect • Sort • Sustain • Repeat</span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.08] text-white">
+            Smart Recycling, <br />
+            <span class="text-gradient">Engineered Pure.</span>
+          </h1>
+
+          <p class="text-slate-300 text-sm sm:text-base font-normal leading-relaxed">
+            Eliminating landfill contamination at the moment of intake. EcoBin AI couples on-device <strong>YOLOv8 computer vision</strong> with dual-stage <strong>stepper-servo kinematics</strong> to classify and physically separate materials into 4 distinct chutes in under 3.2 seconds.
+          </p>
+
+          <!-- Core Key Metrics -->
+          <div class="grid grid-cols-3 gap-3 pt-1">
+            <div class="glass-card-compact p-3 text-center">
+              <div class="font-display font-bold text-xl sm:text-2xl text-emerald-400">93.9%</div>
+              <div class="text-[10px] text-slate-400 font-mono uppercase mt-0.5">Top-1 Accuracy</div>
+            </div>
+            <div class="glass-card-compact p-3 text-center">
+              <div class="font-display font-bold text-xl sm:text-2xl text-cyan-400">&lt;40ms</div>
+              <div class="text-[10px] text-slate-400 font-mono uppercase mt-0.5">Edge Latency</div>
+            </div>
+            <div class="glass-card-compact p-3 text-center">
+              <div class="font-display font-bold text-xl sm:text-2xl text-white">3.2s</div>
+              <div class="text-[10px] text-slate-400 font-mono uppercase mt-0.5">Cycle Time</div>
+            </div>
+          </div>
+
+          <!-- CTAs -->
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="process.html" class="btn-primary">
+              <span>Explore Architecture & Process</span>
+              <span>→</span>
+            </a>
+            <a href="team.html" class="btn-secondary">
+              <span>Student Team</span>
+              <span>→</span>
+            </a>
+          </div>
+
+        </div>
+
+        <!-- Right: Studio 3D Hardware Inspector Viewport -->
+        <div class="lg:col-span-7 flex flex-col space-y-3">
+          
+          <div class="hardware-viewport-box relative">
+            
+            <!-- 3D WebGL Canvas Target -->
+            <div id="hardware-3d-stage" class="w-full h-full"></div>
+
+            <!-- Viewport Top HUD Controls -->
+            <div class="absolute top-4 left-4 right-4 flex items-center justify-between pointer-events-none z-20 flex-wrap gap-2">
+              <div class="glass-pill px-3 py-1 text-[11px] font-mono text-emerald-400 font-bold flex items-center gap-1.5 pointer-events-auto bg-black/60 shadow-md">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                <span>INTERACTIVE 3D DIGITAL TWIN • ORBIT & ROTATE</span>
+              </div>
+              <div class="flex items-center gap-2 pointer-events-auto flex-wrap">
+                <label for="custom-3d-model-input" class="glass-pill px-3 py-1 text-[11px] font-mono text-cyan-300 hover:text-white cursor-pointer bg-black/60 hover:bg-cyan-500/20 border border-cyan-500/30 flex items-center gap-1.5 transition-all">
+                  <span>📥 Load .GLB Model</span>
+                </label>
+                <input type="file" id="custom-3d-model-input" accept=".glb,.gltf" class="hidden" />
+                <button id="reset-default-model-btn" class="hidden glass-pill px-2.5 py-1 text-[10px] font-mono text-slate-400 hover:text-white cursor-pointer bg-black/60">
+                  Reset
+                </button>
+              </div>
+            </div>
+
+            <!-- Viewport Bottom Camera View Switcher -->
+            <div class="absolute bottom-4 left-4 right-4 flex items-center justify-center gap-2 pointer-events-auto z-20 flex-wrap">
+              <button data-3d-preset="default" class="glass-pill px-3 py-1 text-[11px] font-mono text-slate-300 hover:text-white cursor-pointer active border-emerald-400 bg-emerald-500/20 text-emerald-300">
+                Perspective
+              </button>
+              <button data-3d-preset="exploded" class="glass-pill px-3 py-1 text-[11px] font-mono text-slate-300 hover:text-white cursor-pointer">
+                Exploded View
+              </button>
+              <button data-3d-preset="top" class="glass-pill px-3 py-1 text-[11px] font-mono text-slate-300 hover:text-white cursor-pointer">
+                Top Kinematics
+              </button>
+              <button data-3d-preset="kinematics" class="glass-pill px-3 py-1 text-[11px] font-mono text-slate-300 hover:text-white cursor-pointer">
+                Actuator Zoom
+              </button>
+              <button data-3d-preset="xray" class="glass-pill px-3 py-1 text-[11px] font-mono text-slate-300 hover:text-white cursor-pointer">
+                X-Ray Wireframe
+              </button>
+            </div>
+
+          </div>
+
+          <!-- Sub-caption for 3D stage -->
+          <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 px-2">
+            <span>Drag canvas to inspect 360° • Click test specimen below to actuate</span>
+            <span class="text-emerald-400">28BYJ-48 + MG996R Hardware Kinematics</span>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ================= OUR MOTTO: DETECT • SORT • SUSTAIN • REPEAT ================= -->
+      <section class="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-emerald-950/40 via-slate-900/60 to-cyan-950/40 border border-emerald-500/25 shadow-xl space-y-6">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-white/10">
+          <div>
+            <div class="text-[11px] font-mono text-emerald-400 font-bold uppercase tracking-widest flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              OUR GUIDING MOTTO
+            </div>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mt-1">
+              Detect. Sort. Sustain. Repeat.
+            </h2>
+          </div>
+          <span class="text-xs font-mono text-slate-400 px-3 py-1 rounded-full bg-black/40 border border-white/10">
+            THE ZERO-CONTAMINATION CYCLE
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          
+          <div class="p-4 rounded-2xl bg-black/40 border border-emerald-500/20 space-y-2 hover:border-emerald-500/40 transition-colors">
+            <div class="flex items-center justify-between">
+              <span class="font-mono font-bold text-xs text-emerald-400">01 // DETECT</span>
+              <span class="text-base">👁️</span>
+            </div>
+            <h3 class="font-display font-bold text-white text-base">Instant Vision</h3>
+            <p class="text-slate-300 text-xs leading-relaxed">
+              YOLOv8 neural inference identifies waste material type locally in &lt;40ms.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-black/40 border border-cyan-500/20 space-y-2 hover:border-cyan-500/40 transition-colors">
+            <div class="flex items-center justify-between">
+              <span class="font-mono font-bold text-xs text-cyan-400">02 // SORT</span>
+              <span class="text-base">⚙️</span>
+            </div>
+            <h3 class="font-display font-bold text-white text-base">Dual-Stage Drop</h3>
+            <p class="text-slate-300 text-xs leading-relaxed">
+              Precision stepper motor routes to the exact chute before trapdoor releases.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-black/40 border border-amber-500/20 space-y-2 hover:border-amber-500/40 transition-colors">
+            <div class="flex items-center justify-between">
+              <span class="font-mono font-bold text-xs text-amber-400">03 // DIVERT</span>
+              <span class="text-base">🎯</span>
+            </div>
+            <h3 class="font-display font-bold text-white text-base">Zero Contamination</h3>
+            <p class="text-slate-300 text-xs leading-relaxed">
+              Guaranteed material purity for circular economy recycling batches.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-black/40 border border-purple-500/20 space-y-2 hover:border-purple-500/40 transition-colors">
+            <div class="flex items-center justify-between">
+              <span class="font-mono font-bold text-xs text-purple-400">04 // REPEAT</span>
+              <span class="text-base">🔄</span>
+            </div>
+            <h3 class="font-display font-bold text-white text-base">Autonomous Cycle</h3>
+            <p class="text-slate-300 text-xs leading-relaxed">
+              Fosters continuous, contamination-free waste segregation across facilities.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Luxury Glass Footer -->
+    <footer class="w-full border-t border-white/10 bg-slate-950/80 backdrop-blur-xl px-4 py-8 md:px-8 mt-20">
+      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-400 font-mono">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>ECOBIN AI • DETECT • SORT • SUSTAIN • REPEAT</span>
+        </div>
+        <div class="flex items-center gap-6">
+          <a href="index.html" class="hover:text-emerald-400 text-emerald-400 transition-colors">OVERVIEW</a>
+          <a href="process.html" class="hover:text-emerald-400 transition-colors">PROCESS</a>
+          <a href="team.html" class="hover:text-emerald-400 transition-colors">STUDENT TEAM</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="/js/scene3d.js"></script>
+  <script src="/js/interactive.js"></script>
+</body>
+</html>

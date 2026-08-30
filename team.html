@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Innovators & Hardware Evolution | EcoBin AI</title>
+  <meta name="description" content="Meet the engineering students behind EcoBin AI, pioneering point-of-disposal automated waste segregation with edge vision and precision robotics." />
+  
+  <!-- Immediate Theme Check to Eliminate FOUC -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('ecobin-theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', saved);
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Tailwind CSS & Google Fonts -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: ['selector', '[data-theme="dark"]'],
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Outfit"', '"Space Grotesk"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700;800&family=Syne:wght@700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Canvas Confetti for Interactive Celebrations -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <!-- Custom Sleek Glassmorphism Stylesheet -->
+  <link rel="stylesheet" href="/css/sleek-glass.css" />
+
+  <style>
+    /* Continuous Marquee Animation */
+    @keyframes teamMarqueeSlide {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        transform: translate3d(-50%, 0, 0);
+      }
+    }
+
+    .team-marquee-container {
+      overflow: hidden;
+      width: 100%;
+      position: relative;
+      mask-image: linear-gradient(to right, transparent, rgba(0,0,0,1) 4%, rgba(0,0,0,1) 96%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, rgba(0,0,0,1) 4%, rgba(0,0,0,1) 96%, transparent);
+    }
+
+    .team-marquee-inner {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+      animation: teamMarqueeSlide 75s linear infinite;
+    }
+
+    .team-marquee-container:hover .team-marquee-inner,
+    .team-marquee-container.is-paused .team-marquee-inner {
+      animation-play-state: paused;
+    }
+
+    .team-marquee-container.is-slow .team-marquee-inner {
+      animation-duration: 110s;
+    }
+
+    .team-marquee-container.is-fast .team-marquee-inner {
+      animation-duration: 45s;
+    }
+  </style>
+</head>
+
+<body class="bg-dark text-slate-100 antialiased selection:bg-emerald-500 selection:text-white">
+
+  <!-- Ambient Lighting Mesh -->
+  <div class="ambient-mesh" aria-hidden="true">
+    <div class="mesh-orb-1"></div>
+    <div class="mesh-orb-2"></div>
+  </div>
+
+  <!-- Custom Cursor Elements -->
+  <div class="custom-cursor-dot" aria-hidden="true"></div>
+  <div class="custom-cursor-outline" aria-hidden="true"></div>
+
+  <!-- Main Content Layout -->
+  <div class="relative z-10 min-h-screen flex flex-col justify-between">
+
+    <!-- Luxury Floating Apple Dynamic Island Navbar -->
+    <header class="w-full sticky top-4 z-50 px-4 md:px-8">
+      <div class="max-w-6xl mx-auto dynamic-island-nav px-5 py-2.5 flex items-center justify-between">
+        
+        <!-- Brand Identity -->
+        <a href="index.html" class="flex items-center gap-3 group text-decoration-none">
+          <div class="w-9 h-9 rounded-2xl bg-gradient-to-tr from-emerald-400 to-cyan-400 p-[1.5px] flex items-center justify-center shadow-lg shadow-emerald-500/25">
+            <div class="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center text-emerald-400 font-bold font-mono text-sm">
+              EB
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="font-display font-bold text-lg tracking-tight text-white">EcoBin</span>
+            <span class="text-xs font-mono font-bold text-emerald-400 px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30">TEAM</span>
+          </div>
+        </a>
+
+        <!-- Segmented Navigation -->
+        <nav class="hidden md:flex items-center gap-1">
+          <a href="index.html" class="nav-link-item">Overview & 3D Lab</a>
+          <a href="process.html" class="nav-link-item">Process</a>
+          <a href="team.html" class="nav-link-item active">Student Team</a>
+        </nav>
+
+        <!-- Right Quick Controls Dock -->
+        <div class="flex items-center gap-3">
+          <!-- Theme Toggle -->
+          <button id="theme-toggle-btn" class="glass-pill w-8 h-8 flex items-center justify-center text-sm cursor-pointer" aria-label="Toggle Theme">
+            ☀️
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- Main Content Flow -->
+    <main class="max-w-6xl mx-auto px-4 md:px-8 py-6 w-full flex-1 space-y-16">
+
+      <!-- ================= TEAM HERO ================= -->
+      <section class="space-y-4 pt-4 text-center max-w-3xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 font-mono text-xs">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          STUDENT RESEARCH & INNOVATION LAB
+        </div>
+        <h1 class="font-display font-extrabold text-4xl sm:text-5xl text-white tracking-tight leading-tight">
+          Built by Students, <br />
+          <span class="text-gradient">Engineered for Global Impact.</span>
+        </h1>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+          EcoBin AI originated as an undergraduate engineering initiative. Driven by mechanical passion and edge computing, our 5-student team transformed a classroom proof-of-concept into a campus-deployed robotics reality.
+        </p>
+      </section>
+
+      <!-- ================= STUDENT ENGINEERING TEAM (SMOOTH INFINITE MARQUEE) ================= -->
+      <section class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-emerald-500/20">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-sm font-mono text-emerald-400">
+              👥
+            </div>
+            <div>
+              <h2 class="font-display font-bold text-xl sm:text-2xl text-white">Student Engineering Team</h2>
+              <p class="text-slate-400 text-xs">Smooth continuous marquee — hover or tap any member to pause & inspect</p>
+            </div>
+          </div>
+          
+          <!-- Marquee Control Actions -->
+          <div class="flex items-center gap-2 self-end sm:self-auto">
+            <button id="marquee-toggle-btn" onclick="toggleMarqueePlay()" class="glass-pill px-3 py-1.5 text-xs font-mono text-slate-300 hover:text-emerald-400 hover:border-emerald-500/40 flex items-center gap-1.5 transition-all cursor-pointer shadow-sm">
+              <span id="marquee-toggle-icon">⏸</span>
+              <span id="marquee-toggle-text">Pause</span>
+            </button>
+            <button id="marquee-speed-btn" onclick="toggleMarqueeSpeed()" class="glass-pill px-3 py-1.5 text-xs font-mono text-slate-300 hover:text-cyan-400 hover:border-cyan-500/40 flex items-center gap-1.5 transition-all cursor-pointer shadow-sm">
+              <span>⚡</span>
+              <span id="marquee-speed-text">Normal</span>
+            </button>
+            <span class="font-mono text-xs text-emerald-400 font-semibold px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 hidden md:inline-block">
+              5 CORE MEMBERS
+            </span>
+          </div>
+        </div>
+
+        <!-- Infinite Marquee Track Container -->
+        <div id="team-marquee-box" class="team-marquee-container py-3">
+          <div id="team-marquee-track" class="team-marquee-inner flex gap-6 select-none cursor-pointer">
+            
+            <!-- ===== SET 1: 5 CORE MEMBERS ===== -->
+            <!-- 1. Arol Sequeira -->
+            <div class="team-card-item w-[290px] sm:w-[320px] shrink-0 glass-panel p-6 space-y-4 hover:border-emerald-500/60 hover:shadow-2xl hover:shadow-emerald-500/20 hover:scale-[1.03] transition-all flex flex-col items-center text-center cursor-pointer group rounded-3xl" onclick="openMemberModal('arol')">
+              <div class="w-28 h-28 rounded-3xl bg-gradient-to-tr from-amber-400 to-yellow-300 p-[2px] flex items-center justify-center shadow-xl shadow-amber-500/25 group-hover:scale-105 transition-transform">
+                <div class="w-full h-full bg-slate-950 rounded-[22px] flex items-center justify-center overflow-hidden">
+                  <img src="/assets/team/ars.jpeg" onerror="this.onerror=null; this.src='/assets/team/arol.svg'" alt="Arol Sequeira" class="w-full h-full object-cover" />
+                </div>
+              </div>
+              <div class="space-y-1.5 w-full">
+                <div class="text-[11px] font-mono text-amber-400 uppercase tracking-wider font-semibold">AI Models & Vision</div>
+                <h3 class="font-display font-bold text-xl text-white group-hover:text-emerald-300 transition-colors">Arol Sequeira</h3>
+                <p class="text-xs text-slate-400 line-clamp-2 leading-relaxed">
+                  Edge computer vision pipeline, object detection quantization & Raspberry Pi architecture.
+                </p>
+              </div>
+              <div class="pt-2 w-full border-t border-white/10 flex items-center justify-between text-xs font-mono text-slate-400 group-hover:text-emerald-400 transition-colors">
+                <span>Core 01</span>
+                <span class="flex items-center gap-1 font-semibold">View Profile →</span>
+              </div>
+            </div>
+
+            <!-- 2. Thejaswi K -->
+            <div class="team-card-item w-[290px] sm:w-[320px] shrink-0 glass-panel p-6 space-y-4 hover:border-emerald-500/60 hover:shadow-2xl hover:shadow-emerald-500/20 hover:scale-[1.03] transition-all flex flex-col items-center text-center cursor-pointer group rounded-3xl" onclick="openMemberModal('thejaswi')">
+              <div class="w-28 h-28 rounded-3xl bg-gradient-to-tr from-cyan-400 to-blue-400 p-[2px] flex items-center justify-center shadow-xl shadow-cyan-500/25 group-hover:scale-105 transition-transform">
+                <div class="w-full h-full bg-slate-950 rounded-[22px] flex items-center justify-center overflow-hidden">
+                  <img src="/assets/team/tejasvi.jpeg" onerror="this.onerror=null; this.src='/assets/team/thejaswi.svg'" alt="Thejaswi K" class="w-full h-full object-cover" />
+                </div>
+              </div>
+              <div class="space-y-1.5 w-full">
+                <div class="text-[11px] font-mono text-cyan-400 uppercase tracking-wider font-semibold">Sensor Fusion & ML</div>
+                <h3 class="font-display font-bold text-xl text-white group-hover:text-cyan-300 transition-colors">Thejaswi K</h3>
+                <p class="text-xs text-slate-400 line-clamp-2 leading-relaxed">
+                  Multi-spectral sensor fusion, inference optimization & microcontroller communications.
+                </p>
+              </div>
+              <div class="pt-2 w-full border-t border-white/10 flex items-center justify-between text-xs font-mono text-slate-400 group-hover:text-cyan-400 transition-colors">
+                <span>Core 02</span>
+                <span class="flex items-center gap-1 font-semibold">View Profile →</span>
+              </div>
+            </div>
+
+            <!-- 3. Alwin Sijo -->
+            <div class="team-card-item w-[290px] sm:w-[320px] shrink-0 glass-panel p-6 space-y-4 hover:border-emerald-500/60 hover:shadow-2xl hover:shadow-emerald-500/20 hover:scale-[1.03] transition-all flex flex-col items-center text-center cursor-pointer group rounded-3xl" onclick="openMemberModal('alwin')">
+              <div class="w-28 h-28 rounded-3xl bg-gradient-to-tr from-emerald-400 to-teal-400 p-[2px] flex items-center justify-center shadow-xl shadow-emerald-500/25 group-hover:scale-105 transition-transform">
+                <div class="w-full h-full bg-slate-950 rounded-[22px] flex items-center justify-center overflow-hidden">
+                  <img src="/assets/team/alw.jpeg" onerror="this.onerror=null; this.src='/assets/team/alwin.svg'" alt="Alwin Sijo" class="w-full h-full object-cover" />
+                </div>
+              </div>
+              <div class="space-y-1.5 w-full">
+                <div class="text-[11px] font-mono text-emerald-400 uppercase tracking-wider font-semibold">Chassis & Servos</div>
+                <h3 class="font-display font-bold text-xl text-white group-hover:text-emerald-300 transition-colors">Alwin Sijo</h3>
+                <p class="text-xs text-slate-400 line-clamp-2 leading-relaxed">
+                  Chassis mechanical design, high-torque quad-chute servo actuators & chute routing.
+                </p>
+              </div>
+              <div class="pt-2 w-full border-t border-white/10 flex items-center justify-between text-xs font-mono text-slate-400 group-hover:text-emerald-400 transition-colors">
+                <span>Core 03</span>
+                <span class="flex items-center gap-1 font-semibold">View Profile →</span>
+              </div>
+            </div>
+
+            <!-- 4. Prithvi D. Suvarna -->
+            <div class="team-card-item w-[290px] sm:w-[320px] shrink-0 glass-panel p-6 space-y-4 hover:border-emerald-500/60 hover:shadow-2xl hover:shadow-emerald-500/20 hover:scale-[1.03] transition-all flex flex-col items-center text-center cursor-pointer group rounded-3xl" onclick="openMemberModal('prithvi')">
+              <div class="w-28 h-28 rounded-3xl bg-gradient-to-tr from-purple-400 to-indigo-400 p-[2px] flex items-center justify-center shadow-xl shadow-purple-500/25 group-hover:scale-105 transition-transform">
+                <div class="w-full h-full bg-slate-950 rounded-[22px] flex items-center justify-center overflow-hidden">
+                  <img src="/assets/team/pds.jpeg" onerror="this.onerror=null; this.src='/assets/team/prithvi.svg'" alt="Prithvi D. Suvarna" class="w-full h-full object-cover" />
+                </div>
+              </div>
+              <div class="space-y-1.5 w-full">
+                <div class="text-[11px] font-mono text-purple-400 uppercase tracking-wider font-semibold">Structure & Testing</div>
+                <h3 class="font-display font-bold text-xl text-white group-hover:text-purple-300 transition-colors">Prithvi D. Suvarna</h3>
+                <p class="text-xs text-slate-400 line-clamp-2 leading-relaxed">
+                  Structural durability testing, material fabrication & load-bearing reinforcement.
+                </p>
+              </div>
+              <div class="pt-2 w-full border-t border-white/10 flex items-center justify-between text-xs font-mono text-slate-400 group-hover:text-purple-400 transition-colors">
+                <span>Core 04</span>
+                <span class="flex items-center gap-1 font-semibold">View Profile →</span>
+              </div>
+            </div>
+
+            <!-- 5. Ashfar -->
+            <div class="team-card-item w-[290px] sm:w-[320px] shrink-0 glass-panel p-6 space-y-4 hover:border-emerald-500/60 hover:shadow-2xl hover:shadow-orange-500/20 hover:scale-[1.03] transition-all flex flex-col items-center text-center cursor-pointer group rounded-3xl" onclick="openMemberModal('ashfar')">
+              <div class="w-28 h-28 rounded-3xl bg-gradient-to-tr from-orange-400 to-amber-400 p-[2px] flex items-center justify-center shadow-xl shadow-orange-500/25 group-hover:scale-105 transition-transform">
+                <div class="w-full h-full bg-slate-950 rounded-[22px] flex items-center justify-center overflow-hidden">
+                  <img src="/assets/team/ash.jpeg" onerror="this.onerror=null; this.src='/assets/team/ashfar.svg'" alt="Ashfar" class="w-full h-full object-cover" />
+                </div>
+              </div>
+              <div class="space-y-1.5 w-full">
+                <div class="text-[11px] font-mono text-orange-400 uppercase tracking-wider font-semibold">Deployment & Ops</div>
+                <h3 class="font-display font-bold text-xl text-white group-hover:text-orange-300 transition-colors">Ashfar</h3>
+                <p class="text-xs text-slate-400 line-clamp-2 leading-relaxed">
+                  Campus pilot deployment, real-world bin test metrics & hardware operational reliability.
+                </p>
+              </div>
+              <div class="pt-2 w-full border-t border-white/10 flex items-center justify-between text-xs font-mono text-slate-400 group-hover:text-orange-400 transition-colors">
+                <span>Core 05</span>
+                <span class="flex items-center gap-1 font-semibold">View Profile →</span>
+              </div>
+            </div>
+
+
+            <!-- ===== SET 2: DUPLICATE FOR SEAMLESS 100% INFINITE LOOP ===== -->
+            <!-- 1b. Arol Sequeira -->
+            <div class="team-card-item w-[290px] sm:w-[320px] shrink-0 glass-panel p-6 space-y-4 hover:border-emerald-500/60 hover:shadow-2xl hover:shadow-emerald-500/20 hover:scale-[1.03] transition-all flex flex-col items-center text-center cursor-pointer group rounded-3xl" onclick="openMemberModal('arol')">
+              <div class="w-28 h-28 rounded-3xl bg-gradient-to-tr from-amber-400 to-yellow-300 p-[2px] flex items-center justify-center shadow-xl shadow-amber-500/25 group-hover:scale-105 transition-transform">
+                <div class="w-full h-full bg-slate-950 rounded-[22px] flex items-center justify-center overflow-hidden">
+                  <img src="/assets/team/ars.jpeg" onerror="this.onerror=null; this.src='/assets/team/arol.svg'" alt="Arol Sequeira" class="w-full h-full object-cover" />
+                </div>
+              </div>
+              <div class="space-y-1.5 w-full">
+                <div class="text-[11px] font-mono text-amber-400 uppercase tracking-wider font-semibold">AI Models & Vision</div>
+                <h3 class="font-display font-bold text-xl text-white group-hover:text-emerald-300 transition-colors">Arol Sequeira</h3>
+                <p class="text-xs text-slate-400 line-clamp-2 leading-relaxed">
+                  Edge computer vision pipeline, object detection quantization & Raspberry Pi architecture.
+                </p>
+              </div>
+              <div class="pt-2 w-full border-t border-white/10 flex items-center justify-between text-xs font-mono text-slate-400 group-hover:text-emerald-400 transition-colors">
+                <span>Core 01</span>
+                <span class="flex items-center gap-1 font-semibold">View Profile →</span>
+              </div>
+            </div>
+
+            <!-- 2b. Thejaswi K -->
+            <div class="team-card-item w-[290px] sm:w-[320px] shrink-0 glass-panel p-6 space-y-4 hover:border-emerald-500/60 hover:shadow-2xl hover:shadow-emerald-500/20 hover:scale-[1.03] transition-all flex flex-col items-center text-center cursor-pointer group rounded-3xl" onclick="openMemberModal('thejaswi')">
+              <div class="w-28 h-28 rounded-3xl bg-gradient-to-tr from-cyan-400 to-blue-400 p-[2px] flex items-center justify-center shadow-xl shadow-cyan-500/25 group-hover:scale-105 transition-transform">
+                <div class="w-full h-full bg-slate-950 rounded-[22px] flex items-center justify-center overflow-hidden">
+                  <img src="/assets/team/tejasvi.jpeg" onerror="this.onerror=null; this.src='/assets/team/thejaswi.svg'" alt="Thejaswi K" class="w-full h-full object-cover" />
+                </div>
+              </div>
+              <div class="space-y-1.5 w-full">
+                <div class="text-[11px] font-mono text-cyan-400 uppercase tracking-wider font-semibold">Sensor Fusion & ML</div>
+                <h3 class="font-display font-bold text-xl text-white group-hover:text-cyan-300 transition-colors">Thejaswi K</h3>
+                <p class="text-xs text-slate-400 line-clamp-2 leading-relaxed">
+                  Multi-spectral sensor fusion, inference optimization & microcontroller communications.
+                </p>
+              </div>
+              <div class="pt-2 w-full border-t border-white/10 flex items-center justify-between text-xs font-mono text-slate-400 group-hover:text-cyan-400 transition-colors">
+                <span>Core 02</span>
+                <span class="flex items-center gap-1 font-semibold">View Profile →</span>
+              </div>
+            </div>
+
+            <!-- 3b. Alwin Sijo -->
+            <div class="team-card-item w-[290px] sm:w-[320px] shrink-0 glass-panel p-6 space-y-4 hover:border-emerald-500/60 hover:shadow-2xl hover:shadow-emerald-500/20 hover:scale-[1.03] transition-all flex flex-col items-center text-center cursor-pointer group rounded-3xl" onclick="openMemberModal('alwin')">
+              <div class="w-28 h-28 rounded-3xl bg-gradient-to-tr from-emerald-400 to-teal-400 p-[2px] flex items-center justify-center shadow-xl shadow-emerald-500/25 group-hover:scale-105 transition-transform">
+                <div class="w-full h-full bg-slate-950 rounded-[22px] flex items-center justify-center overflow-hidden">
+                  <img src="/assets/team/alw.jpeg" onerror="this.onerror=null; this.src='/assets/team/alwin.svg'" alt="Alwin Sijo" class="w-full h-full object-cover" />
+                </div>
+              </div>
+              <div class="space-y-1.5 w-full">
+                <div class="text-[11px] font-mono text-emerald-400 uppercase tracking-wider font-semibold">Chassis & Servos</div>
+                <h3 class="font-display font-bold text-xl text-white group-hover:text-emerald-300 transition-colors">Alwin Sijo</h3>
+                <p class="text-xs text-slate-400 line-clamp-2 leading-relaxed">
+                  Chassis mechanical design, high-torque quad-chute servo actuators & chute routing.
+                </p>
+              </div>
+              <div class="pt-2 w-full border-t border-white/10 flex items-center justify-between text-xs font-mono text-slate-400 group-hover:text-emerald-400 transition-colors">
+                <span>Core 03</span>
+                <span class="flex items-center gap-1 font-semibold">View Profile →</span>
+              </div>
+            </div>
+
+            <!-- 4b. Prithvi D. Suvarna -->
+            <div class="team-card-item w-[290px] sm:w-[320px] shrink-0 glass-panel p-6 space-y-4 hover:border-emerald-500/60 hover:shadow-2xl hover:shadow-emerald-500/20 hover:scale-[1.03] transition-all flex flex-col items-center text-center cursor-pointer group rounded-3xl" onclick="openMemberModal('prithvi')">
+              <div class="w-28 h-28 rounded-3xl bg-gradient-to-tr from-purple-400 to-indigo-400 p-[2px] flex items-center justify-center shadow-xl shadow-purple-500/25 group-hover:scale-105 transition-transform">
+                <div class="w-full h-full bg-slate-950 rounded-[22px] flex items-center justify-center overflow-hidden">
+                  <img src="/assets/team/pds.jpeg" onerror="this.onerror=null; this.src='/assets/team/prithvi.svg'" alt="Prithvi D. Suvarna" class="w-full h-full object-cover" />
+                </div>
+              </div>
+              <div class="space-y-1.5 w-full">
+                <div class="text-[11px] font-mono text-purple-400 uppercase tracking-wider font-semibold">Structure & Testing</div>
+                <h3 class="font-display font-bold text-xl text-white group-hover:text-purple-300 transition-colors">Prithvi D. Suvarna</h3>
+                <p class="text-xs text-slate-400 line-clamp-2 leading-relaxed">
+                  Structural durability testing, material fabrication & load-bearing reinforcement.
+                </p>
+              </div>
+              <div class="pt-2 w-full border-t border-white/10 flex items-center justify-between text-xs font-mono text-slate-400 group-hover:text-purple-400 transition-colors">
+                <span>Core 04</span>
+                <span class="flex items-center gap-1 font-semibold">View Profile →</span>
+              </div>
+            </div>
+
+            <!-- 5b. Ashfar -->
+            <div class="team-card-item w-[290px] sm:w-[320px] shrink-0 glass-panel p-6 space-y-4 hover:border-emerald-500/60 hover:shadow-2xl hover:shadow-orange-500/20 hover:scale-[1.03] transition-all flex flex-col items-center text-center cursor-pointer group rounded-3xl" onclick="openMemberModal('ashfar')">
+              <div class="w-28 h-28 rounded-3xl bg-gradient-to-tr from-orange-400 to-amber-400 p-[2px] flex items-center justify-center shadow-xl shadow-orange-500/25 group-hover:scale-105 transition-transform">
+                <div class="w-full h-full bg-slate-950 rounded-[22px] flex items-center justify-center overflow-hidden">
+                  <img src="/assets/team/ash.jpeg" onerror="this.onerror=null; this.src='/assets/team/ashfar.svg'" alt="Ashfar" class="w-full h-full object-cover" />
+                </div>
+              </div>
+              <div class="space-y-1.5 w-full">
+                <div class="text-[11px] font-mono text-orange-400 uppercase tracking-wider font-semibold">Deployment & Ops</div>
+                <h3 class="font-display font-bold text-xl text-white group-hover:text-orange-300 transition-colors">Ashfar</h3>
+                <p class="text-xs text-slate-400 line-clamp-2 leading-relaxed">
+                  Campus pilot deployment, real-world bin test metrics & hardware operational reliability.
+                </p>
+              </div>
+              <div class="pt-2 w-full border-t border-white/10 flex items-center justify-between text-xs font-mono text-slate-400 group-hover:text-orange-400 transition-colors">
+                <span>Core 05</span>
+                <span class="flex items-center gap-1 font-semibold">View Profile →</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Dynamic Indicator & Hint -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-1 text-xs text-slate-400 font-mono">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="text-slate-300">Continuous Auto-Slide Active</span>
+          </div>
+          <div class="flex items-center gap-1.5 text-[11px]">
+            <span class="text-emerald-400">💡</span>
+            <span>Hover cursor or hold touch on any card to pause sliding</span>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ================= FUTURE UPGRADES & EVOLUTION ================= -->
+      <section class="space-y-6">
+        <div class="flex items-center justify-between pb-3 border-b border-white/10">
+          <div>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-white">Future Upgrades</h2>
+            <p class="text-slate-400 text-xs sm:text-sm mt-0.5">Tracing our evolution from initial prototypes to upcoming innovations.</p>
+          </div>
+          <span class="font-mono text-xs text-cyan-400 font-semibold hidden sm:inline-block">ROADMAP & UPGRADES</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <div class="glass-panel p-5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-emerald-400 font-bold">V1 PROTOTYPE</span>
+              <span class="text-[10px] font-mono text-slate-500">MONTHS 1-2</span>
+            </div>
+            <h4 class="font-display font-bold text-base text-white">2-Way Proof of Concept</h4>
+            <p class="text-slate-400 text-xs leading-relaxed">
+              Single-servo tilt mechanism tested with MobileNet v2 on cardboard mockups. Proved viability of point-of-disposal segregation.
+            </p>
+          </div>
+
+          <div class="glass-panel p-5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-cyan-400 font-bold">V2 CHASSIS</span>
+              <span class="text-[10px] font-mono text-slate-500">MONTHS 3-4</span>
+            </div>
+            <h4 class="font-display font-bold text-base text-white">4-Quadrant Rotary</h4>
+            <p class="text-slate-400 text-xs leading-relaxed">
+              Upgraded to 28BYJ-48 stepper carousel. Fine-tuned YOLOv8 Nano model and established 115200 baud UART protocol.
+            </p>
+          </div>
+
+          <div class="glass-panel p-5 space-y-2.5 border-emerald-500/40">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-amber-400 font-bold">V3 CURRENT</span>
+              <span class="text-[10px] font-mono text-emerald-400 font-bold">LIVE STABLE</span>
+            </div>
+            <h4 class="font-display font-bold text-base text-white">Robot Presenter</h4>
+            <p class="text-slate-300 text-xs leading-relaxed">
+              Integrated multimodal interactive HUD, real-time TTS audio feedback, and autonomous 4-way zero-contamination sorting.
+            </p>
+          </div>
+
+          <div class="glass-panel p-5 space-y-2.5 border-dashed border-white/20">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-purple-400 font-bold">V4 PILOT</span>
+              <span class="text-[10px] font-mono text-purple-400 font-bold">UPCOMING</span>
+            </div>
+            <h4 class="font-display font-bold text-base text-white">Industrial Unit</h4>
+            <p class="text-slate-400 text-xs leading-relaxed">
+              Sheet metal anti-vandal chassis, solar-assisted battery bank, and campus-wide central telemetry dashboard for multi-bin sync.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Next Page CTA -->
+      <div class="flex justify-between items-center pt-8 border-t border-white/10">
+        <a href="index.html" class="text-xs font-mono text-slate-400 hover:text-white transition-colors">
+          ← Back to Overview & 3D Lab
+        </a>
+        <a href="process.html" class="btn-primary text-xs py-2 px-5">
+          <span>Explore 3-Step Process</span>
+          <span>→</span>
+        </a>
+      </div>
+
+    </main>
+
+    <!-- Luxury Glass Footer -->
+    <footer class="w-full border-t border-white/10 bg-slate-950/80 backdrop-blur-xl px-4 py-8 md:px-8 mt-20">
+      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-400 font-mono">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>ECOBIN AI • DETECT • SORT • SUSTAIN • REPEAT</span>
+        </div>
+        <div class="flex items-center gap-6">
+          <a href="index.html" class="hover:text-emerald-400 transition-colors">OVERVIEW</a>
+          <a href="process.html" class="hover:text-emerald-400 transition-colors">PROCESS</a>
+          <a href="team.html" class="hover:text-emerald-400 text-emerald-400 transition-colors">STUDENT TEAM</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ================= TEAM MEMBER PHOTO MODAL ================= -->
+  <div id="member-photo-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="glass-panel max-w-md w-full p-6 space-y-6 relative border-cyan-500/40 shadow-2xl shadow-cyan-500/20 animate-fade-in text-center">
+      <button onclick="closeMemberModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white p-2 rounded-xl bg-white/5 hover:bg-white/10 transition-colors cursor-pointer" aria-label="Close Modal">
+        ✕
+      </button>
+
+      <!-- Department Tag -->
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-mono text-xs mx-auto" id="modal-member-badge">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span id="modal-member-dept">ECOBIN AI CORE TEAM</span>
+      </div>
+
+      <!-- Photo Display Container with Linear Navigation Overlays -->
+      <div class="relative mx-auto w-44 h-44 sm:w-52 sm:h-52 rounded-3xl p-1 bg-gradient-to-tr from-cyan-400 via-emerald-400 to-blue-500 shadow-xl shadow-cyan-500/25 group">
+        <div class="w-full h-full bg-slate-950 rounded-[22px] overflow-hidden flex items-center justify-center relative">
+          <!-- Main Photo Image -->
+          <img id="modal-member-img" src="" alt="Team Member Photo" class="w-full h-full object-cover hidden transition-opacity duration-300" />
+          
+          <!-- Default Initials Fallback if no photo is set -->
+          <div id="modal-member-fallback" class="w-full h-full flex flex-col items-center justify-center bg-slate-900/90 text-slate-300 p-4">
+            <span id="modal-member-initials" class="text-4xl font-extrabold font-mono text-gradient mb-1">AS</span>
+            <span class="text-[11px] font-mono text-slate-400">Photo Pending</span>
+          </div>
+        </div>
+
+        <!-- In-Modal Quick Linear Switchers -->
+        <button onclick="navigateModalMember(-1)" aria-label="Previous Team Member" class="absolute -left-4 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-900/90 hover:bg-emerald-500/80 border border-white/20 text-white flex items-center justify-center text-xs shadow-lg transition-all cursor-pointer">
+          ←
+        </button>
+        <button onclick="navigateModalMember(1)" aria-label="Next Team Member" class="absolute -right-4 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-900/90 hover:bg-emerald-500/80 border border-white/20 text-white flex items-center justify-center text-xs shadow-lg transition-all cursor-pointer">
+          →
+        </button>
+      </div>
+
+      <!-- Member Details -->
+      <div class="space-y-2 text-center">
+        <h3 id="modal-member-name" class="font-display font-extrabold text-2xl text-white tracking-tight">Arol Sequeira</h3>
+        <p id="modal-member-role" class="text-xs text-slate-300 leading-relaxed max-w-xs mx-auto">
+          AI Models, Edge Vision & System Engineering
+        </p>
+      </div>
+
+      <!-- Modal Footer with Linear Navigation -->
+      <div class="flex items-center gap-2 pt-2">
+        <button onclick="navigateModalMember(-1)" class="glass-pill flex-1 py-2.5 text-xs font-mono text-slate-300 hover:text-white flex items-center justify-center gap-1 cursor-pointer">
+          <span>←</span>
+          <span>Previous</span>
+        </button>
+        <button onclick="navigateModalMember(1)" class="btn-primary flex-1 py-2.5 text-xs font-mono font-bold uppercase tracking-wider flex items-center justify-center gap-1 cursor-pointer">
+          <span>Next</span>
+          <span>→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/js/interactive.js"></script>
+  <script>
+    // Student Team Member Static Registry
+    const memberKeys = ['arol', 'thejaswi', 'alwin', 'prithvi', 'ashfar'];
+    const teamMembersData = {
+      arol: {
+        name: 'Arol Sequeira',
+        dept: 'EcoBin AI Core Team',
+        role: 'AI Model Optimization, Edge Computer Vision Architecture & Embedded Raspberry Pi Pipeline',
+        initials: 'AS',
+        photo: '/assets/team/ars.jpeg'
+      },
+      thejaswi: {
+        name: 'Thejaswi K',
+        dept: 'EcoBin AI Core Team',
+        role: 'Real-time Inference Algorithms, Multi-spectral Sensor Fusion & Microcontroller Logic',
+        initials: 'TK',
+        photo: '/assets/team/tejasvi.jpeg'
+      },
+      alwin: {
+        name: 'Alwin Sijo',
+        dept: 'EcoBin AI Core Team',
+        role: 'Chassis Fabrication, Quad-Chute Mechanical Servos & Waste Segregation Mechanics',
+        initials: 'AS',
+        photo: '/assets/team/alw.jpeg'
+      },
+      prithvi: {
+        name: 'Prithvi D. Suvarna',
+        dept: 'EcoBin AI Core Team',
+        role: 'Chassis Structural Assembly, Component Sourcing & Mechanical Durability Testing',
+        initials: 'PS',
+        photo: '/assets/team/pds.jpeg'
+      },
+      ashfar: {
+        name: 'Ashfar',
+        dept: 'EcoBin AI Core Team',
+        role: 'Campus Pilot Deployment, Bin Placement Operations & Hardware Reliability Testing',
+        initials: 'AF',
+        photo: '/assets/team/ash.jpeg'
+      }
+    };
+
+    let currentActiveMemberId = 'arol';
+    let isMarqueePaused = false;
+    let marqueeSpeedMode = 0; // 0: Normal, 1: Slow, 2: Fast
+
+    const marqueeBox = document.getElementById('team-marquee-box');
+    const toggleIcon = document.getElementById('marquee-toggle-icon');
+    const toggleText = document.getElementById('marquee-toggle-text');
+    const speedText = document.getElementById('marquee-speed-text');
+
+    function toggleMarqueePlay() {
+      if (!marqueeBox) return;
+      isMarqueePaused = !isMarqueePaused;
+      if (isMarqueePaused) {
+        marqueeBox.classList.add('is-paused');
+        if (toggleIcon) toggleIcon.textContent = '▶';
+        if (toggleText) toggleText.textContent = 'Resume';
+      } else {
+        marqueeBox.classList.remove('is-paused');
+        if (toggleIcon) toggleIcon.textContent = '⏸';
+        if (toggleText) toggleText.textContent = 'Pause';
+      }
+    }
+
+    function toggleMarqueeSpeed() {
+      if (!marqueeBox) return;
+      marqueeSpeedMode = (marqueeSpeedMode + 1) % 3;
+      marqueeBox.classList.remove('is-slow', 'is-fast');
+      
+      if (marqueeSpeedMode === 0) {
+        if (speedText) speedText.textContent = 'Normal';
+      } else if (marqueeSpeedMode === 1) {
+        marqueeBox.classList.add('is-slow');
+        if (speedText) speedText.textContent = 'Slow';
+      } else {
+        marqueeBox.classList.add('is-fast');
+        if (speedText) speedText.textContent = 'Fast';
+      }
+    }
+
+    function openMemberModal(memberId) {
+      const member = teamMembersData[memberId];
+      if (!member) return;
+      currentActiveMemberId = memberId;
+
+      const modal = document.getElementById('member-photo-modal');
+      const nameEl = document.getElementById('modal-member-name');
+      const deptEl = document.getElementById('modal-member-dept');
+      const roleEl = document.getElementById('modal-member-role');
+      const imgEl = document.getElementById('modal-member-img');
+      const fallbackEl = document.getElementById('modal-member-fallback');
+      const initialsEl = document.getElementById('modal-member-initials');
+      const badgeEl = document.getElementById('modal-member-badge');
+
+      nameEl.textContent = member.name;
+      deptEl.textContent = member.dept.toUpperCase();
+      roleEl.textContent = member.role;
+      initialsEl.textContent = member.initials;
+
+      badgeEl.className = 'inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-mono text-xs mx-auto';
+
+      if (member.photo) {
+        imgEl.src = member.photo;
+        imgEl.onerror = function() {
+          imgEl.classList.add('hidden');
+          fallbackEl.classList.remove('hidden');
+        };
+        imgEl.classList.remove('hidden');
+        fallbackEl.classList.add('hidden');
+      } else {
+        imgEl.src = '';
+        imgEl.classList.add('hidden');
+        fallbackEl.classList.remove('hidden');
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function navigateModalMember(direction) {
+      let idx = memberKeys.indexOf(currentActiveMemberId);
+      if (idx === -1) idx = 0;
+      let nextIdx = idx + direction;
+      if (nextIdx < 0) nextIdx = memberKeys.length - 1;
+      if (nextIdx >= memberKeys.length) nextIdx = 0;
+      
+      openMemberModal(memberKeys[nextIdx]);
+    }
+
+    function closeMemberModal() {
+      const modal = document.getElementById('member-photo-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Modal background click and Escape key listeners
+    document.getElementById('member-photo-modal')?.addEventListener('click', (e) => {
+      if (e.target.id === 'member-photo-modal') closeMemberModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMemberModal();
+      const modal = document.getElementById('member-photo-modal');
+      if (modal && !modal.classList.contains('hidden')) {
+        if (e.key === 'ArrowLeft') navigateModalMember(-1);
+        if (e.key === 'ArrowRight') navigateModalMember(1);
+      }
+    });
+  </script>
+</body>
+</html>
